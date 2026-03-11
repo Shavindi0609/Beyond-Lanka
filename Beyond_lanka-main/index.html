@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Beyond Lanka</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="photos/watermarked-7cdec4aa-2279-41c6-af2e-a5e5833746eb.png" type="image/png" style="width: 150px">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* ---------- Variables ---------- */
+        :root{
+            --bg-dark: #0f1112;
+            --black: #000;
+            --muted: rgba(251, 252, 255, 0.37);
+            --accent: #ffd100; /* yellow */
+            --accent-dark: #e0b800;
+            --nav-height: 72px;
+            --glass: rgba(255,255,255,0.06);
+            --shadow: 0 10px 30px rgba(2,6,23,0.45);
+            font-family: "Inter", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+        }
+        /* ---------- Reset ---------- */
+        *{box-sizing:border-box;margin:0;padding:0}
+        html,body{height:100%}
+        body{
+        /background: linear-gradient(180deg, #f7f7ff 0%, rgba(0, 67, 253, 0.88) 100%);/
+        /color:#fff;/
+        -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+        /* ---------- Header / Nav ---------- */
+        header{
+            height:var(--nav-height);
+            display: flex;
+            width: 100%;
+            align-items:center;
+            justify-content:space-between;
+            padding:12px 36px;
+            position: fixed;
+            top:0;
+            z-index: 100;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.2); /* half-transparent white */
+            backdrop-filter: blur(10px); /* 💎 glass blur effect */
+            -webkit-backdrop-filter: blur(10px); /* Safari support */
+        /border-bottom: 1px solid rgba(255, 255, 255, 0.2);/
+        }
+
+        .brand{
+            display:flex;
+            align-items:center;
+            gap:14px;
+        }
+        .logoImg{
+            width: 60px;
+        }
+        .brand .logo{
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        /font-weight:900;color:#111;font-size:20px;/
+        /box-shadow: 0 6px 20px rgba(0,0,0,0.5);/
+        }
+        .brand .title{
+            line-height:1;
+            display:flex;flex-direction:column;
+        }
+        .brand h1{
+            font-size:20px;
+            letter-spacing:0.6px;
+            color: gold;
+            /*border: 1px solid #0f0f0f;*/
+            /*box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;;*/
+            /*/margin-bottom:2px;color:#fff/*/
+        }
+        .brand span{
+            font-size:12px;
+            color:var(--muted)
+        }
+
+        nav.nav{
+            display:flex;
+            gap:26px;
+            align-items:center;
+            font-weight:600;
+            font-size:15px;
+        }
+        nav.nav a{
+            color: rgba(0, 0, 0, 0.92);
+            text-decoration:none;
+            padding:1px 0;
+            position:relative;
+        }
+        nav.nav a::after{
+            content:"";
+            position:absolute;
+            left:0;right:0;bottom:0;height:3px;
+            background:transparent;border-radius:4px;transition:all .18s ease;
+        }
+        nav.nav a:hover::after{
+            background:var(--accent);
+            transform:translateY(6px);
+        }
+
+        /* ===== Hamburger Menu ===== */
+        .menu-toggle {
+            display: none; /* hidden on desktop */
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+
+        /* ---------- Home ---------- */
+
+        .hero {
+            position: absolute;
+            height: 115%;
+            width: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero .content {
+            text-align: center;
+            color: #fff;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero .content h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+
+        .hero .content p {
+            display: inline-block;
+            font-size: 1.6rem;
+            color: #fff;
+            border-right: 2px solid #fff; /* blinking cursor */
+            white-space: nowrap;
+            overflow: hidden;
+            height: 1.8em; /* fixes height so it doesn't move vertically */
+            text-align: center;
+            animation: blink 0.5s step-end infinite alternate;
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        .bg-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* video එක frame එකට fit වෙන්න */
+            z-index: -1;       /* content එකට පස්සේ යන්න */
+            filter: brightness(0.6); /* අඳුරු කරලා ලස්සන look එකක් */
+        }
+
+        .content {
+            position: relative;
+            text-align: center;
+            color: white;
+            z-index: 1;
+        }
+
+        .content h1 {
+            font-size: 48px;
+            letter-spacing: 1px;
+        }
+
+        .content p {
+            font-size: 20px;
+            margin-top: 10px;
+        }
+
+        /* ---------- About ---------- */
+        .about{
+
+            width: 100%;
+            margin-top: 100vh; /* pushes it below the hero section */
+            /*/height: 100vh;/*/
+            display: flex;
+            align-content: center;
+            justify-content: center;
+
+        }
+        .aboutImgContainer{
+            width: 50%;
+            /*/height: 50%;/*/
+            display: flex;
+            align-content: center;
+            justify-content: center;
+            /*/border: 10px solid blue;/*/
+            /*/background: black;/*/
+
+        }
+        .aboutImg{
+            width: 80%;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+        }
+        .aboutTextContainer{
+            width: 60%;
+            display: flex;
+            align-items: center;
+            font-family: "Inter", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+            /*/text-align: center;/*/
+            text-justify: auto;
+            margin: 10px;
+        }
+        .aboutTextContainer > h1{
+            color: white;
+        }
+
+        /* Import Font Awesome */
+        /*@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');*/
+        @import url('https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&display=swap');
+
+        /* Service Section */
+
+        /* ===== Creative Cards Style ===== */
+        .creative-cards{
+            padding: 120px 0;
+            position: relative;
+            margin-top: 100px; /* space before services */
+        }
+        .creative-cards .container {
+            max-width: 1320px;
+            width: 100%;
+            padding-right: .75rem;
+            padding-left: .75rem;
+            margin-right: auto;
+            margin-left: auto;
+        }
+        .creative-cards .container .row{
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .creative-cards .container .row .card-column {
+            flex: 0 0 auto;
+            width: 33.33333333%;
+            text-align: center;
+            max-width: 100%;
+            padding-right: 15px;
+            padding-left: 15px;
+        }
+        .card-details {
+            width: 80%;
+            margin: auto;
+            position: relative;
+            transition: .3s ease-in-out;
+        }
+        .card-details:before {
+            content: "";
+            width: 190px;
+            height: 380px;
+            background: #f7f6f2;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) skew(-20deg, 0deg);
+            z-index: -1;
+            transition: .3s ease-in-out;
+        }
+        .card-details:hover::before {
+            background-color: #cce5ff; /* 🔵 soft blue hover background */
+        }
+
+        .card-icons {
+            width: 140px;
+            height: 150px;
+            position: relative;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card-icons::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            /*border: 1px solid;*/
+            width: 100%;
+            height: 100%;
+            transform: skew(-20deg, 0deg);
+            background: #fff;
+            border-color: #1e90ff; /* 🔵 blue border */
+            transition: .3s ease-in-out;
+        }
+
+        .card-details:hover .card-icons::before {
+            background-color: #1E90FF; /* 🔵 blue hover background */
+        }
+
+        .card-icons img{
+            position: relative;
+            width: 70px;
+            height: 70px;
+        }
+        .card-details h3{
+            margin-bottom: 15px;
+            margin-top: 50px;
+            font-weight: 700;
+            font-size: 1.75rem;
+            line-height: 1.2;
+        }
+        .card-details h3 a{
+            color: #000;
+            text-decoration: none;
+        }
+        .card-details p{
+            font-size: 16px;
+            line-height: 30px;
+            color: #444;
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+        .read-more-btn {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid;
+            border-radius: 100%;
+            margin: auto;
+            background: #fff;
+            transform: translateX(-10px);
+            opacity: 0;
+            visibility: hidden;
+            border-color:#1E90FF;
+            transition: .3s ease-in-out;
+            text-decoration: none;
+        }
+        .read-more-btn i{
+            color: #000;
+            font-size: 12px;
+        }
+        .card-details:hover .read-more-btn{
+            transform: translateX(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 992px) {
+            .creative-cards .container .row .card-column {
+                flex: 0 0 auto;
+                width: 50%;
+                margin-bottom: 40px;
+            }
+        }
+        @media (max-width: 480px) {
+            .creative-cards .container .row .card-column {
+                flex: 0 0 auto;
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            .card-details{
+                width: 100%;
+            }
+            .read-more-btn{
+                transform: translateX(0px);
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+
+        .service-section {
+        /background: radial-gradient(circle at top, #0f0f0f, #000);/
+        padding: 100px 40px;
+            color: #fff;
+            text-align: center;
+
+            overflow: hidden;
+
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #ffd369;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .section-subtitle {
+            color: #6c6c6c;
+            font-size: 16px;
+            margin-bottom: 60px;
+            font-style: italic;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 35px;
+            justify-items: center;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 40px 25px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .servicePraUl {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .servicePraLi {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+            color: #333;
+        }
+
+        .servicePraLi::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            color: #007d8c; /* same as your theme color */
+            font-weight: bold;
+        }
+
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(26, 95, 225, 0.88);
+        }
+
+        .icon-box {
+            background: linear-gradient(135deg, #155efa, #0b5df5);
+            color: #ffffff;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 20px;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .icon-box {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(50, 91, 255, 0.7);
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            color: rgba(0, 0, 0, 0.92);
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: #393939;
+            line-height: 1.7;
+        }
+
+        /* Optional: glowing animated particles background */
+        .service-section::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+        /background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 60%);/
+        animation: glowMove 10s infinite linear;
+        }
+
+        @keyframes glowMove {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+
+        /* ---------- contact footer ---------- */
+        .contact-footer {
+            position: relative;
+            margin-top: 100px; /* space before footer */
+            color: white;
+        /padding: 100px 0 40px;/
+        overflow: hidden;
+
+        /background: rgba(255, 255, 255, 0.15);/
+        /backdrop-filter: blur(4px);/
+        /box-shadow: rgb(204, 219, 232) 30px 30px 10px 30px inset, rgba(255, 255, 255, 0.75) -3px -3px 6px 1px inset;/
+        background-color: rgba(0, 0, 0, 0.38);
+        }
+        .backgroundPhoto {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            filter: brightness(0.55);
+            box-shadow: rgb(204, 219, 232) 30px 30px 10px 30px inset, rgba(255, 255, 255, 0.75) -3px -3px 6px 1px inset;
+
+        }
+
+        /* Glass overlay effect */
+        .glass-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(4px);
+            z-index: -1;
+        }
+
+        .contact {
+            text-align: center;
+            top: 0;
+        /margin-bottom: 60px;/
+        padding-bottom: 60px;
+        /border: 10px solid black;/
+        /background: rgba(255, 255, 255, 0.15);/
+        /background: repeating-linear-gradient(/
+            /*        to bottom,*/
+            /*        rgba(255, 255, 255, 0.32) 0%,*/
+            /*        rgba(255, 255, 255, 0.15) 100%*/
+        /);/
+        /backdrop-filter: blur(4px);/
+        }
+
+        .contact h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #019fa8;
+            text-shadow: 0px 4px 10px rgba(0, 0, 0, 0.6);
+            padding: 50px;
+        }
+
+        .contact p {
+            max-width: 600px;
+            margin: 10px auto;
+            font-size: 1.1rem;
+            color: #f1f1f1;
+            line-height: 1.6;
+        }
+
+        .footer-container {
+            display: grid;
+            justify-content: center;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            padding: 2% 2%;
+        /*/background: rgba(255, 255, 255, 0.15);/*/
+        /*/backdrop-filter: blur(4px);/*/
+        }
+
+        .footer-col h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+            font-size: 1rem;
+            color: #eee;
+        }
+
+        .footer-col ul li a {
+            color: #eee;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: rgba(0, 0, 0, 0.92);
+        }
+
+        .contactLogoImg {
+            width: 180px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+
+        .social-media {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .social-media button {
+            background: rgba(255, 255, 255, 0.2);
+            height: 40px;
+            width: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+        }
+
+        .social-media button:hover {
+            background: black;
+            transform: translateY(-3px);
+        }
+
+        .social-media button i {
+            color: #fff;
+            font-size: 18px;
+        }
+
+
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            font-size: 1rem;
+            background-color: rgba(255, 255, 255, 0.39);
+        }
+
+        textarea { resize: none; }
+
+        button {
+            background-color: rgba(182, 182, 182, 0.16);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #ffffff;
+            color: black;
+            transition: 0.4s;
+        }
+
+        .copyright {
+            display: flex;
+            height: 5%;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-bottom: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            /*padding-top: 30px;*/
+        }
+        .copyright p{
+            margin: 30px;
+        }
+        .copyright p a{
+            color: white;
+
+        }
+
+
+
+
+        @media (min-width: 900px) {
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .services-grid .service-card:nth-child(5) {
+                grid-column: 2; /* center column */
+            }
+        }
+
+
+
+
+
+        /* ====== Section ====== */
+        .media-gallery {
+            position: relative;              /* ✅ overlay එකට base positioning එක */
+            margin-top: 100px;
+            padding: 80px 5%;
+            background: url("photos/eliphant.jpg") center/cover fixed;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+            z-index: 1;                      /* ensure overlay sits behind text */
+        }
+
+        .media-gallery::before {
+            content: "";
+            position: absolute;
+            inset: 0;                        /* cover full section */
+            background: rgba(0, 0, 0, 0.4);  /* semi-transparent dark layer */
+            backdrop-filter: blur(6px);      /* ✅ blur effect */
+            z-index: 0;                      /* keep it behind the text */
+        }
+
+        .media-gallery * {
+            position: relative;
+            z-index: 1;                      /* keep text above overlay */
+        }
+
+
+        .media-gallery h2,
+        .media-gallery p {
+            position: relative;
+            z-index: 1;
+        }
+
+        .media-gallery h2 {
+            font-size: 2.5rem;
+            color: #ffda79;
+        }
+
+        .media-gallery p {
+            color: #eee;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        /* ====== Scrollable Container ====== */
+        .gallery-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .media-scroll {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 10px 0;
+            scrollbar-width: none;
+        }
+        .media-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* ====== Media Cards ====== */
+        .media-card {
+            flex: 0 0 auto;
+            width: 300px;
+            height: 200px;
+            border-radius: 18px;
+            overflow: hidden;
+            cursor: pointer;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(8px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow:
+                    inset 5px 5px 15px rgba(204, 219, 232, 0.1),
+                    inset -5px -5px 15px rgba(255, 255, 255, 0.2),
+                    0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .media-card:hover {
+            transform: scale(1.05);
+        }
+
+        .media-card img,
+        .media-card video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ====== Scroll Buttons ====== */
+        .scroll-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            padding: 10px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            transition: background 0.3s ease;
+            z-index: 2;
+        }
+        .scroll-btn:hover {
+            background: rgba(255,255,255,0.4);
+        }
+        .scroll-btn.left { left: -10px; }
+        .scroll-btn.right { right: -10px; }
+
+        /* ===== Lightbox fixes ===== */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lightbox-content {
+            position: relative;
+            width: 90%;
+            height: auto;
+            max-height: 90%;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+        }
+
+        .lightbox img,
+        .lightbox video {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 12px;
+            display: none;
+        }
+
+        /* Distinguish image vs video behavior */
+        .lightbox.show-img img {
+            display: block;
+            object-fit: contain;
+        }
+
+        .lightbox.show-video video {
+            display: block;
+            object-fit: cover;
+            width: 80%;
+            border-radius: 16px;
+        }
+
+        /* Close button */
+        .lightbox .close {
+            position: absolute;
+            top: 25px;
+            right: 40px;
+            color: white;
+            font-size: 2.2rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .lightbox .close:hover {
+            color: #ff4d4d;
+        }
+
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+
+    </style>
+
+    <style>
+        .socialSection{
+            width: 60px;
+            position: fixed;
+            height: 52%;
+            /*background: white;*/
+            z-index: 100;
+            top: 0;
+            right: 10px;
+            bottom: 0;
+            margin: auto;
+            color: black;
+
+        }
+
+        /* From Uiverse.io by asgardOP */
+        .social {
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            border: none;
+            /*background: linear-gradient(120deg, #833ab4, #fd1d1d, #fcb045);*/
+            background: rgba(255, 255, 255, 0.29);
+            position: sticky;
+            z-index: 110;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px;
+            transition: 0.1s;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            /*margin: auto;*/
+        }
+        .social svg {
+            color: #000000;
+            width: 30px;
+            height: 30px;
+            z-index: 9;
+        }
+
+
+
+        .social:active {
+            transform: scale(0.85);
+        }
+
+        .social::before {
+            content: "";
+            position: absolute;
+            width: 55px;
+            height: 55px;
+            background-color: rgba(117, 117, 117, 0.5);
+            border-radius: 50px;
+            z-index: -1;
+            border: 0px solid rgba(255, 255, 255, 0.411);
+            transition: 0.4s;
+        }
+
+        .social:hover::before {
+            width: 0px;
+            height: 0px;
+        }
+        /* Hover වෙද්දී SVG color වෙනවා */
+        .social:hover svg {
+            color: #ffffff;
+            transition: 0.4s;
+        }
+
+        /* Hover වෙන එකක් එකක් වෙන background transitions */
+        .social:nth-child(1):hover {
+            background: linear-gradient(120deg, #02ff2c, #008a12);
+        }
+
+        .social:nth-child(2):hover {
+            background: linear-gradient(120deg, #833ab4, #fd1d1d, #fcb045);
+        }
+
+        .social:nth-child(3):hover {
+            background: #1877F2;
+        }
+
+        .social:nth-child(4):hover {
+            background:  #34E05C;
+        }
+
+        .social:nth-child(5):hover {
+            background: black;
+        }
+
+
+        /* ====== Tablet (768px ↓) ====== */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                height: auto;
+                padding: 10px 20px;
+            }
+
+            nav.nav {
+                flex-wrap: wrap;
+                gap: 12px;
+                justify-content: center;
+            }
+
+            .about {
+                flex-direction: column;
+                align-items: center;
+                margin-top: 80vh;
+            }
+
+            .aboutImgContainer, .aboutTextContainer {
+                width: 90%;
+            }
+
+            .hero .content h1 {
+                font-size: 2.2rem;
+            }
+            .hero .content p {
+                font-size: 1rem;
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        /* ====== Mobile (480px ↓) ====== */
+        @media (max-width: 480px) {
+            /* Move social icons to top */
+            .socialSection {
+                position: relative; /* instead of absolute/fixed */
+                top: 0;
+                right: 0;
+                width: 100%;
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                background: rgba(0,0,0,0.2);
+                padding: 5px 0;
+                margin-bottom: 10px; /* space below social icons */
+            }
+
+            /* Make social icons slightly smaller */
+            .social {
+                width: 40px;
+                height: 40px;
+                margin: 6px;
+            }
+
+            /* Place brand/logo below social icons */
+            .brand {
+                display: flex;
+                justify-content: center;
+                margin-top: 15px;
+            }
+
+            .brand h1 {
+                font-size: 1.2rem;
+            }
+
+            .menu-toggle {
+                display: block; /* show hamburger */
+            }
+
+            /* mobile menu hide by default */
+            .nav {
+                display: flex;         /* display flex for layout */
+                flex-direction: column;
+                gap: 8px;
+                background: rgba(0,0,0,0.1);
+                width: 100%;
+                text-align: center;
+                padding: 10px 0;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                max-height: 0;         /* hide by default */
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+                z-index: 5;
+            }
+
+            /* show nav when active */
+            .nav.active {
+                max-height: 500px;     /* enough to show all items */
+            }
+
+
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .media-card {
+                width: 90%;
+                height: 180px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+
+
+    </style>
+</head>
+<body>
+<header>
+    <div class="brand">
+        <div class="logo">
+            <img class="logoImg" src="photos/bgremoveLogo.png">
+        </div>
+        <div class="title">
+            <h1>Beyond Lanka</h1>
+            <span>Travel • Culture • Nature</span>
+        </div>
+    </div>
+
+    <!-- Hamburger menu button -->
+    <button class="menu-toggle" aria-label="Open menu">
+        &#9776; <!-- Unicode for hamburger icon -->
+    </button>
+
+    <nav class="nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+
+<!-- social -->
+<section class="socialSection">
+    <!-- From Uiverse.io by asgardOP -->
+    <button id="whatsApp" class="social whatsApp" aria-label="WhatsApp">
+        <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                height="24"
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="w-6 h-6 text-gray-800 dark:text-white"
+        >
+            <path
+                    clip-rule="evenodd"
+                    d="M12 4a8 8 0 0 0-6.895 12.06l.569.718-.697 2.359 2.32-.648.379.243A8 8 0 1 0 12 4ZM2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10a9.96 9.96 0 0 1-5.016-1.347l-4.948 1.382 1.426-4.829-.006-.007-.033-.055A9.958 9.958 0 0 1 2 12Z"
+                    fill-rule="evenodd"
+                    fill="currentColor"
+            ></path>
+            <path
+                    d="M16.735 13.492c-.038-.018-1.497-.736-1.756-.83a1.008 1.008 0 0 0-.34-.075c-.196 0-.362.098-.49.291-.146.217-.587.732-.723.886-.018.02-.042.045-.057.045-.013 0-.239-.093-.307-.123-1.564-.68-2.751-2.313-2.914-2.589-.023-.04-.024-.057-.024-.057.005-.021.058-.074.085-.101.08-.079.166-.182.249-.283l.117-.14c.121-.14.175-.25.237-.375l.033-.066a.68.68 0 0 0-.02-.64c-.034-.069-.65-1.555-.715-1.711-.158-.377-.366-.552-.655-.552-.027 0 0 0-.112.005-.137.005-.883.104-1.213.311-.35.22-.94.924-.94 2.16 0 1.112.705 2.162 1.008 2.561l.041.06c1.161 1.695 2.608 2.951 4.074 3.537 1.412.564 2.081.63 2.461.63.16 0 .288-.013.4-.024l.072-.007c.488-.043 1.56-.599 1.804-1.276.192-.534.243-1.117.115-1.329-.088-.144-.239-.216-.43-.308Z"
+                    fill="currentColor"
+            ></path>
+        </svg>
+    </button>
+
+    <button class="social instagram" id="instagram" aria-label="Instagram">
+        <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                height="24"
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                class="w-6 h-6 text-gray-800 dark:text-white"
+        >
+            <path
+                    clip-rule="evenodd"
+                    d="M3 8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8Zm5-3a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H8Zm7.597 2.214a1 1 0 0 1 1-1h.01a1 1 0 1 1 0 2h-.01a1 1 0 0 1-1-1ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm-5 3a5 5 0 1 1 10 0 5 5 0 0 1-10 0Z"
+                    fill-rule="evenodd"
+                    fill="currentColor"
+            ></path>
+        </svg>
+    </button>
+
+    <!-- Facebook -->
+    <button class="social faceBook" id="faceBook" aria-label="Facebook">
+        <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 640 640"
+                fill="currentColor"
+                height="24"
+                width="24"
+                aria-hidden="true"
+                class="w-6 h-6 text-gray-800 dark:text-white"
+        >
+            <path d="M160 96C124.7 96 96 124.7 96 160L96 480C96 515.3 124.7 544 160 544L258.2 544L258.2 398.2L205.4 398.2L205.4 320L258.2 320L258.2 286.3C258.2 199.2 297.6 158.8 383.2 158.8C399.4 158.8 427.4 162 438.9 165.2L438.9 236C432.9 235.4 422.4 235 409.3 235C367.3 235 351.1 250.9 351.1 292.2L351.1 320L434.7 320L420.3 398.2L351 398.2L351 544L480 544C515.3 544 544 515.3 544 480L544 160C544 124.7 515.3 96 480 96L160 96z"/>
+        </svg>
+    </button>
+
+    <!-- TripAdvisor -->
+    <button class="social tipAdvisor" id="tipAdvisor" aria-label="TripAdvisor">
+        <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 -96 512.2 512.2"
+                fill="currentColor"
+                height="24"
+                width="24"
+                aria-hidden="true"
+                class="w-6 h-6 text-gray-800 dark:text-white"
+        >
+            <path d="M128.2 127.9C92.7 127.9 64 156.6 64 192c0 35.4 28.7 64.1 64.1 64.1 35.4 0 64.1-28.7 64.1-64.1.1-35.4-28.6-64.1-64-64.1zm0 110c-25.3 0-45.9-20.5-45.9-45.9s20.5-45.9 45.9-45.9S174 166.7 174 192s-20.5 45.9-45.8 45.9z"/>
+            <circle cx="128.4" cy="191.9" r="31.9"></circle>
+            <path d="M384.2 127.9c-35.4 0-64.1 28.7-64.1 64.1 0 35.4 28.7 64.1 64.1 64.1 35.4 0 64.1-28.7 64.1-64.1 0-35.4-28.7-64.1-64.1-64.1zm0 110c-25.3 0-45.9-20.5-45.9-45.9s20.5-45.9 45.9-45.9S430 166.7 430 192s-20.5 45.9-45.8 45.9z"/>
+            <circle cx="384.4" cy="191.9" r="31.9"></circle>
+            <path d="M474.4 101.2l37.7-37.4h-76.4C392.9 29 321.8 0 255.9 0c-66 0-136.5 29-179.3 63.8H0l37.7 37.4C14.4 124.4 0 156.5 0 192c0 70.8 57.4 128.2 128.2 128.2 32.5 0 62.2-12.1 84.8-32.1l43.4 31.9 42.9-31.2-.5-1.2c22.7 20.2 52.5 32.5 85.3 32.5 70.8 0 128.2-57.4 128.2-128.2-.1-35.4-14.6-67.5-37.9-90.7zM368 64.8c-60.7 7.6-108.3 57.6-111.9 119.5-3.7-62-51.4-112.1-112.3-119.5 30.6-22 69.6-32.8 112.1-32.8S337.4 42.8 368 64.8zM128.2 288.2C75 288.2 32 245.1 32 192s43.1-96.2 96.2-96.2 96.2 43.1 96.2 96.2c-.1 53.1-43.1 96.2-96.2 96.2zm256 0c-53.1 0-96.2-43.1-96.2-96.2s43.1-96.2 96.2-96.2 96.2 43.1 96.2 96.2c-.1 53.1-43.1 96.2-96.2 96.2z"/>
+        </svg>
+    </button>
+
+    <!-- TikTok -->
+    <button class="social tiktok" id="tiktok" aria-label="tiktok">
+        <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 640 640"
+                fill="currentColor"
+                height="24"
+                width="24"
+                aria-hidden="true"
+                class="w-6 h-6 text-gray-800 dark:text-white"
+        >
+            <path d="M544.5 273.9C500.5 274 457.5 260.3 421.7 234.7L421.7 413.4C421.7 446.5 411.6 478.8 392.7 506C373.8 533.2 347.1 554 316.1 565.6C285.1 577.2 251.3 579.1 219.2 570.9C187.1 562.7 158.3 545 136.5 520.1C114.7 495.2 101.2 464.1 97.5 431.2C93.8 398.3 100.4 365.1 116.1 336C131.8 306.9 156.1 283.3 185.7 268.3C215.3 253.3 248.6 247.8 281.4 252.3L281.4 342.2C266.4 337.5 250.3 337.6 235.4 342.6C220.5 347.6 207.5 357.2 198.4 369.9C189.3 382.6 184.4 398 184.5 413.8C184.6 429.6 189.7 444.8 199 457.5C208.3 470.2 221.4 479.6 236.4 484.4C251.4 489.2 267.5 489.2 282.4 484.3C297.3 479.4 310.4 469.9 319.6 457.2C328.8 444.5 333.8 429.1 333.8 413.4L333.8 64L421.8 64C421.7 71.4 422.4 78.9 423.7 86.2C426.8 102.5 433.1 118.1 442.4 131.9C451.7 145.7 463.7 157.5 477.6 166.5C497.5 179.6 520.8 186.6 544.6 186.6L544.6 274z"/>
+        </svg>
+    </button>
+
+
+
+
+</section>
+
+
+<!-- home -->
+<section class="hero" id="home">
+    <video autoplay muted loop playsinline class="bg-video">
+        <source src="videos/homeBackground.mp4" type="video/mp4">
+    </video>
+
+    <div class="content">
+        <h1>Welcome to Sri Lanka</h1>
+        <p id="hero-text"></p>
+    </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+    <div class="aboutImgContainer">
+        <img class="aboutImg" src="photos/watermarked-7cdec4aa-2279-41c6-af2e-a5e5833746eb.png">
+    </div>
+
+    <div class="aboutTextContainer">
+        <div>
+            <h1>About Beyond Lanka</h1>
+            <p>
+                Beyond Lanka is a local tour experience based in the heart of Sri Lanka, created to take you beyond the typical tourist path. We specialize in personalized, immersive journeys that connect you with the true beauty, culture, and spirit of this tropical paradise.<br>
+                <br>From  misty highlands to golden beaches, ancient temples to vibrant markets, our tours are designed to show you the real Sri Lanka — its stories, its people, and its hidden gems. Whether you're seeking adventure, heritage, or serenity, Beyond Lanka is here to guide your unforgettable journey.<br>
+                <br>Join  us, and go beyond the map — discover Beyond Lanka.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+<!-- gallery -->
+
+<!-- ====== Gallery Section ====== -->
+<section class="media-gallery" id="gallery">
+    <h2>Explore the Beauty of Sri Lanka</h2>
+    <p>Discover our island’s charm through breathtaking photos and videos.</p>
+
+    <!-- Scrollable Wrapper -->
+    <div class="gallery-wrapper">
+        <button class="scroll-btn left" id="scrollLeft">&#10094;</button>
+
+        <div class="media-scroll" id="mediaScroll">
+            <!-- 🖼 Images -->
+            <div class="media-card">
+                <img src="photos/redchurch.jpg" data-full="photos/redchurch.jpg" alt="Sigiriya Rock">
+            </div>
+            <div class="media-card">
+                <img src="photos/dabadeniya.jpg" data-full="photos/dabadeniya.jpg" alt="Ella Train Ride">
+            </div>
+
+            <!-- 🎥 Videos -->
+            <div class="media-card video">
+                <video src="videos/video01.mp4" poster="photos/tea-thumb.jpg" muted autoplay loop></video>
+            </div>
+            <div class="media-card video">
+                <video src="videos/homeBackground.mp4" poster="photos/beach-thumb.jpg" muted autoplay loop></video>
+            </div>
+
+            <!-- More photos -->
+            <div class="media-card">
+                <img src="photos/ocean-7112127.jpg" data-full="photos/ocean-7112127.jpg" alt="Temple">
+            </div>
+        </div>
+
+        <button class="scroll-btn right" id="scrollRight">&#10095;</button>
+    </div>
+</section>
+
+<!-- ====== Lightbox (Popup Viewer) ====== -->
+<div class="lightbox" id="lightbox">
+    <span class="close">&times;</span>
+    <div class="lightbox-content">
+        <img id="lightbox-img" >
+        <video id="lightbox-video" controls></video>
+    </div>
+</div>
+
+
+<!-- Services Section -->
+<section id="services" class="creative-cards style-one">
+    <h2 class="section-title">Our Premium Services</h2>
+    <p class="section-subtitle">Explore Sri Lanka in Comfort & Style</p>
+    <div class="container">
+        <div class="row">
+            <!-- Card 1 -->
+            <div class="card-column">
+                <div class="card-details">
+                    <div class="card-icons">
+                        <img class="light-icon" src="https://i.ibb.co/fV0GzDqj/construction.png" alt="icon" />
+                    </div>
+                    <h3><a href="#">Airport Transfer</a></h3>
+                    <p>Experience smooth, punctual airport transfers with our professional chauffeurs.</p>
+                    <a class="read-more-btn" href="#"><i class="fa-solid fa-angles-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card-column">
+                <div class="card-details">
+                    <div class="card-icons">
+                        <img class="light-icon" src="https://i.ibb.co/KjGz3dmZ/skyline.png" alt="icon" />
+                    </div>
+                    <h3><a href="#">Point to Point Transportation</a></h3>
+                    <p>Travel between destinations in total comfort with our reliable point-to-point service.</p>
+                    <a class="read-more-btn" href="#"><i class="fa-solid fa-angles-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card-column">
+                <div class="card-details">
+                    <div class="card-icons">
+                        <img class="light-icon" src="https://i.ibb.co/whkhVgQz/best-practice.png" alt="icon" />
+                    </div>
+                    <h3><a href="#">Multi-Day Tours</a></h3>
+                    <p>Immerse yourself in Sri Lanka’s culture and beauty through multi-day guided tours.</p>
+                    <a class="read-more-btn" href="#"><i class="fa-solid fa-angles-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card-column">
+                <div class="card-details">
+                    <div class="card-icons">
+                        <img class="light-icon" src="https://i.ibb.co/fV0GzDqj/construction.png" alt="icon" />
+                    </div>
+                    <h3><a href="#">City Tours</a></h3>
+                    <p>Discover the hidden gems of Sri Lanka’s iconic cities with expert local guides.</p>
+                    <a class="read-more-btn" href="#"><i class="fa-solid fa-angles-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card-column">
+                <div class="card-details">
+                    <div class="card-icons">
+                        <img class="light-icon" src="https://i.ibb.co/whkhVgQz/best-practice.png" alt="icon" />
+                    </div>
+                    <h3><a href="#">Private Tours</a></h3>
+                    <p>Enjoy Sri Lanka your way with our exclusive private tours. Fully customizable itineraries and authentic local experiences.</p>
+                    <a class="read-more-btn" href="#"><i class="fa-solid fa-angles-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- contact us -->
+<footer id="contact" class="contact-footer">
+    <img class="backgroundPhoto" src="photos/nine-arch-5871882.jpg" alt="Sri Lanka Beach">
+
+    <!-- Transparent Glass Overlay -->
+    <div class="glass-overlay"></div>
+
+    <div class="contact">
+        <h1>Contact Us</h1>
+        <p>We’re here to help you explore the beauty of Sri Lanka. Get in touch for travel advice, bookings, or media inquiries.</p>
+    </div>
+
+    <div class="container">
+        <div class="footer-container">
+
+            <!-- Column 1 -->
+            <div class="footer-col">
+                <h3>Beyond Lanka</h3>
+                <img class="contactLogoImg" src="photos/watermarked-7cdec4aa-2279-41c6-af2e-a5e5833746eb.png" alt="Logo">
+            </div>
+
+            <!-- Column 2 -->
+            <div class="footer-col">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#services">Service</a></li>
+                    <li><a href="#contact">Contact</a></li>
+
+                </ul>
+            </div>
+
+            <!-- Column 3 -->
+            <div class="footer-col">
+                <h3>Contact Information</h3>
+                <div class="social-media">
+                    <button class="Facebook" ><i class="fab fa-facebook"></i></button>
+                    <button class="WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+                    <button class="Tiktok"><i class="fa-brands fa-tiktok"></i></button>
+                    <button class="TripAdvisor" >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 -96 512.2 512.2"
+                            fill="currentColor"
+                            height="18"
+                            width="18"
+                            aria-hidden="true"
+                            class="w-6 h-6 text-gray-800 dark:text-white"
+                        >
+                            <path d="M128.2 127.9C92.7 127.9 64 156.6 64 192c0 35.4 28.7 64.1 64.1 64.1 35.4 0 64.1-28.7 64.1-64.1.1-35.4-28.6-64.1-64-64.1zm0 110c-25.3 0-45.9-20.5-45.9-45.9s20.5-45.9 45.9-45.9S174 166.7 174 192s-20.5 45.9-45.8 45.9z"/>
+                            <circle cx="128.4" cy="191.9" r="31.9"></circle>
+                            <path d="M384.2 127.9c-35.4 0-64.1 28.7-64.1 64.1 0 35.4 28.7 64.1 64.1 64.1 35.4 0 64.1-28.7 64.1-64.1 0-35.4-28.7-64.1-64.1-64.1zm0 110c-25.3 0-45.9-20.5-45.9-45.9s20.5-45.9 45.9-45.9S430 166.7 430 192s-20.5 45.9-45.8 45.9z"/>
+                            <circle cx="384.4" cy="191.9" r="31.9"></circle>
+                            <path d="M474.4 101.2l37.7-37.4h-76.4C392.9 29 321.8 0 255.9 0c-66 0-136.5 29-179.3 63.8H0l37.7 37.4C14.4 124.4 0 156.5 0 192c0 70.8 57.4 128.2 128.2 128.2 32.5 0 62.2-12.1 84.8-32.1l43.4 31.9 42.9-31.2-.5-1.2c22.7 20.2 52.5 32.5 85.3 32.5 70.8 0 128.2-57.4 128.2-128.2-.1-35.4-14.6-67.5-37.9-90.7zM368 64.8c-60.7 7.6-108.3 57.6-111.9 119.5-3.7-62-51.4-112.1-112.3-119.5 30.6-22 69.6-32.8 112.1-32.8S337.4 42.8 368 64.8zM128.2 288.2C75 288.2 32 245.1 32 192s43.1-96.2 96.2-96.2 96.2 43.1 96.2 96.2c-.1 53.1-43.1 96.2-96.2 96.2zm256 0c-53.1 0-96.2-43.1-96.2-96.2s43.1-96.2 96.2-96.2 96.2 43.1 96.2 96.2c-.1 53.1-43.1 96.2-96.2 96.2z"/>
+                        </svg>
+                    </button>
+                    <button class="Instagram" ><i class="fab fa-instagram"></i></button>
+                </div>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Colombo, Sri Lanka</li>
+                    <li><i class="fas fa-envelope"></i> beyondlankatour@gmail.com</li>
+                    <li><i class="fas fa-phone"></i> +94 70 77 7777</li>
+                </ul>
+            </div>
+
+            <!-- Column 4 -->
+            <div class="footer-col">
+                <h3>Send Us a Message</h3>
+                <form id="contactForm" onsubmit="handleSubmit(event)">
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+
+        </div>
+        <div class="copyright">
+            <p>© 2025 All Rights Reserved | Designed & Developed By <a href="">Thamidu Chamod</a> &<a href=""> Shavindi Ridmamali.</a></p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav');
+
+    menuToggle.addEventListener('click', () => {
+        nav.classList.toggle('active');
+        const expanded = nav.classList.contains('active');
+        menuToggle.setAttribute('aria-expanded', expanded);
+    });
+
+
+</script>
+
+
+<script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxVideo = document.getElementById("lightbox-video");
+    const closeBtn = document.querySelector(".lightbox .close");
+
+    document.querySelectorAll(".media-card").forEach(card => {
+        card.addEventListener("click", () => {
+            const img = card.querySelector("img");
+            const video = card.querySelector("video");
+
+            // Reset both views first
+            lightboxImg.style.display = "none";
+            lightboxVideo.style.display = "none";
+
+            if (img) {
+                // Show image fullscreen
+                lightboxImg.src = img.dataset.full || img.src;
+                console.log(img.src)
+                lightboxImg.style.display = "block";
+                lightbox.classList.add("show-img");
+                lightbox.classList.remove("show-video");
+            } else if (video) {
+                // Show video fullscreen
+                lightboxVideo.src = video.src;
+                lightboxVideo.style.display = "block";
+                lightboxVideo.play();
+                lightbox.classList.add("show-video");
+                lightbox.classList.remove("show-img");
+            }
+
+            lightbox.style.display = "flex";
+        });
+    });
+
+    closeBtn.addEventListener("click", () => {
+        lightbox.style.display = "none";
+        lightboxVideo.pause();
+    });
+
+    lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) {
+            lightbox.style.display = "none";
+            lightboxVideo.pause();
+        }
+    });
+
+    // Scroll buttons
+    const scrollContainer = document.getElementById("mediaScroll");
+    document.getElementById("scrollLeft").onclick = () => {
+        scrollContainer.scrollBy({ left: -350, behavior: "smooth" });
+    };
+    document.getElementById("scrollRight").onclick = () => {
+        scrollContainer.scrollBy({ left: 350, behavior: "smooth" });
+    };
+</script>
+
+<script>
+    const heroTexts = [
+        "Discover Heaven in Every Sunrise",
+        "Where Nature Whispers Serenity",
+        "Unwind in the Heart of Paradise",
+        "Feel the Magic of Tropical Bliss",
+        "A Journey Beyond Ordinary Beauty"
+    ];
+
+    let textIndex = 0;
+    let charIndex = 0;
+    const textElement = document.getElementById("hero-text");
+
+    function typeText() {
+        if (charIndex < heroTexts[textIndex].length) {
+            textElement.textContent += heroTexts[textIndex].charAt(charIndex);
+            charIndex++;
+            setTimeout(typeText, 60); // typing speed (ms per character)
+        } else {
+            setTimeout(eraseText, 1500); // wait before erasing
+        }
+    }
+
+    function eraseText() {
+        if (charIndex > 0) {
+            textElement.textContent = heroTexts[textIndex].substring(0, charIndex - 1);
+            charIndex--;
+            setTimeout(eraseText, 40); // erasing speed
+        } else {
+            textIndex = (textIndex + 1) % heroTexts.length;
+            setTimeout(typeText, 400); // pause before typing next
+        }
+    }
+
+    // start typing effect
+    typeText();
+</script>
+<script>
+    window.addEventListener('scroll', function () {
+        const contact = document.getElementById('contact');
+        const social = document.querySelector('.socialSection');
+        const contactTop = contact.getBoundingClientRect().top;
+
+        if (contactTop < window.innerHeight - 100) {
+            // Contact section එක visible වෙද්දී hide වෙනවා
+            social.style.opacity = '0';
+            social.style.pointerEvents = 'none';
+            social.style.transition = 'opacity 0.5s ease';
+        } else {
+            // නැත්නම් නැවත පෙන්වන්න
+            social.style.opacity = '1';
+            social.style.pointerEvents = 'auto';
+        }
+    });
+    const arr = [
+        document.querySelector('.Instagram'),
+        document.querySelector('.Tiktok'),
+        document.querySelector('.Facebook'),
+        document.querySelector('.TripAdvisor'),
+        document.querySelector('.WhatsApp')
+    ];
+
+    arr.forEach(icon => {
+        icon.addEventListener('click', () => {
+            if (icon.classList.contains('Instagram')) {
+                window.open('https://www.instagram.com/beyondlanka?igsh=MXgwaXJ3N3VxZmVyag%3D%3D&utm_source=qr', '_blank');
+            } else if (icon.classList.contains('Tiktok')) {
+                window.open('https://www.tiktok.com/@beyond.lanka4?_t=ZS-90kw3tuJiIj&_r=1', '_blank');
+            } else if (icon.classList.contains('Facebook')) {
+                window.open('https://www.facebook.com/profile.php?id=61582341166612', '_blank');
+            } else if (icon.classList.contains('TripAdvisor')) {
+                window.open('https://www.tripadvisor.com/Profile/Beyondlanka', '_blank');
+            } else if (icon.classList.contains('WhatsApp')) {
+                window.open('https://whatsapp.com/biz/', '_blank');
+            }
+        });
+    });
+
+
+</script>
+<script>
+    const buttons = document.querySelectorAll('.social');
+
+    buttons.forEach(button => {
+        button.addEventListener('click', () => {
+            switch(button.id) {
+                case 'whatsApp':
+                    window.open('https://wa.me/+94784493748', '_blank');
+                    break;
+                case 'instagram':
+                    window.open('https://www.instagram.com/beyondlanka?igsh=MXgwaXJ3N3VxZmVyag%3D%3D&utm_source=qr', '_blank');
+                    break;
+                case 'faceBook':
+                    window.open('https://www.facebook.com/profile.php?id=61582341166612', '_blank');
+                    break;
+                case 'tipAdvisor':
+                    window.open('https://www.tripadvisor.com/Profile/Beyondlanka', '_blank');
+                    break;
+                case 'tiktok':
+                    window.open('https://www.tiktok.com/@beyond.lanka4?_t=ZS-90kw3tuJiIj&_r=1', '_blank');
+                    break;
+                default:
+                    break;
+            }
+        });
+    });
+</script>
+
+
+
+
+</body>
+</html>
